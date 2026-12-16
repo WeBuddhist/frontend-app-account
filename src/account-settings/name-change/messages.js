@@ -3,8 +3,8 @@ import { defineMessages } from '@edx/frontend-platform/i18n';
 const messages = defineMessages({
   'account.settings.name.change.title.id': {
     id: 'account.settings.name.change.title.id',
-    defaultMessage: 'This name change requires identity verification',
-    description: 'Inform the user that changing their name requires identity verification',
+    defaultMessage: 'Confirm your name change',
+    description: 'Title of the modal that asks the user to confirm a name change',
   },
   'account.settings.name.change.title.begin': {
     id: 'account.settings.name.change.title.begin',
@@ -18,8 +18,8 @@ const messages = defineMessages({
   },
   'account.settings.name.change.warning.two': {
     id: 'account.settings.name.change.warning.two',
-    defaultMessage: 'This action cannot be undone without verifying your identity.',
-    description: 'Warning informing the user that a name change cannot be undone without ID verification.',
+    defaultMessage: 'Please make sure your name is spelled correctly before continuing.',
+    description: 'Asks the user to check the spelling of their new name before saving it.',
   },
   'account.settings.name.change.id.name.label': {
     id: 'account.settings.name.change.id.name.label',

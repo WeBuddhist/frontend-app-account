@@ -15,7 +15,7 @@ import {
   StatefulButton,
 } from '@openedx/paragon';
 
-import { closeForm, saveSettingsReset } from '../data/actions';
+import { closeForm, endNameChange, saveSettingsReset } from '../data/actions';
 import { nameChangeSelector } from '../data/selectors';
 
 import { requestNameChange, requestNameChangeFailure, requestNameChangeReset } from './data/actions';
@@ -26,6 +26,7 @@ const NameChangeModal = ({
   errors,
   formValues,
   saveState,
+  onConfirm,
 }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -48,6 +49,13 @@ const NameChangeModal = ({
     dispatch(closeForm(targetFormId));
     dispatch(saveSettingsReset());
   }, [dispatch, resetLocalState, targetFormId]);
+
+  // Full Name: the warning is the only step. Continue saves the name like any other
+  // field; the field shows saving/saved/errors and the save closes the form.
+  const handleConfirmWarningOnly = () => {
+    dispatch(endNameChange());
+    onConfirm();
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -134,7 +142,10 @@ const NameChangeModal = ({
   function renderContinueButton() {
     if (!confirmedWarning) {
       return (
-        <Button variant="primary" onClick={() => setConfirmedWarning(true)}>
+        <Button
+          variant="primary"
+          onClick={onConfirm ? handleConfirmWarningOnly : () => setConfirmedWarning(true)}
+        >
           {intl.formatMessage(messages['account.settings.name.change.continue'])}
         </Button>
       );
@@ -193,10 +204,12 @@ NameChangeModal.propTypes = {
     verified_name: PropTypes.string,
   }).isRequired,
   saveState: PropTypes.string,
+  onConfirm: PropTypes.func,
 };
 
 NameChangeModal.defaultProps = {
   saveState: null,
+  onConfirm: null,
 };
 
 export default connect(nameChangeSelector)(NameChangeModal);
