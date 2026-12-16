@@ -45,10 +45,16 @@ const NameChangeModal = ({
   };
 
   const handleClose = useCallback(() => {
+    // Full Name: Cancel only hides the warning and keeps the form open with the typed name.
+    if (onConfirm) {
+      dispatch(endNameChange());
+      dispatch(saveSettingsReset());
+      return;
+    }
     resetLocalState();
     dispatch(closeForm(targetFormId));
     dispatch(saveSettingsReset());
-  }, [dispatch, resetLocalState, targetFormId]);
+  }, [dispatch, onConfirm, resetLocalState, targetFormId]);
 
   // Full Name: the warning is the only step. Continue saves the name like any other
   // field; the field shows saving/saved/errors and the save closes the form.

@@ -2,7 +2,9 @@ import { defineMessages } from '@edx/frontend-platform/i18n';
 
 const messages = defineMessages({
   'account.settings.name.change.title.id': {
-    id: 'account.settings.name.change.title.id',
+    // WeBuddhist Academy: temporary id so the old translations that mention ID verification are not used.
+    // Restore the upstream id 'account.settings.name.change.title.id' once the translations are updated.
+    id: 'account.settings.name.change.title.id.no.id.verification',
     defaultMessage: 'Confirm your name change',
     description: 'Title of the modal that asks the user to confirm a name change',
   },
@@ -17,7 +19,9 @@ const messages = defineMessages({
     description: 'Warning informing the user that a name change will update the name on all of their certificates.',
   },
   'account.settings.name.change.warning.two': {
-    id: 'account.settings.name.change.warning.two',
+    // WeBuddhist Academy: temporary id so the old translations that mention ID verification are not used.
+    // Restore the upstream id 'account.settings.name.change.warning.two' once the translations are updated.
+    id: 'account.settings.name.change.warning.two.no.id.verification',
     defaultMessage: 'Please make sure your name is spelled correctly before continuing.',
     description: 'Asks the user to check the spelling of their new name before saving it.',
   },

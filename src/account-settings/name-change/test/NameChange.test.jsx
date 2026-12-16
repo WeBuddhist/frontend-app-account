@@ -185,6 +185,17 @@ describe('NameChange', () => {
         expect.objectContaining({ type: 'ACCOUNT_SETTINGS__REQUEST_NAME_CHANGE' }),
       );
     });
+
+    it('hides the modal on cancel and keeps the form open with the typed name', () => {
+      const onConfirm = jest.fn();
+      renderWarningOnly(onConfirm);
+
+      fireEvent.click(screen.getByText('Cancel'));
+
+      expect(mockDispatch).toHaveBeenCalledWith({ type: 'END_NAME_CHANGE' });
+      expect(mockDispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'CLOSE_FORM' }));
+      expect(onConfirm).not.toHaveBeenCalled();
+    });
   });
 
   it('routes to IDV when name change request is successful', async () => {
