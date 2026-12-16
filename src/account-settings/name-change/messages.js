@@ -2,9 +2,11 @@ import { defineMessages } from '@edx/frontend-platform/i18n';
 
 const messages = defineMessages({
   'account.settings.name.change.title.id': {
-    id: 'account.settings.name.change.title.id',
-    defaultMessage: 'This name change requires identity verification',
-    description: 'Inform the user that changing their name requires identity verification',
+    // WeBuddhist Academy: temporary id so the old translations that mention ID verification are not used.
+    // Restore the upstream id 'account.settings.name.change.title.id' once the translations are updated.
+    id: 'account.settings.name.change.title.id.no.id.verification',
+    defaultMessage: 'Confirm your name change',
+    description: 'Title of the modal that asks the user to confirm a name change',
   },
   'account.settings.name.change.title.begin': {
     id: 'account.settings.name.change.title.begin',
@@ -17,9 +19,11 @@ const messages = defineMessages({
     description: 'Warning informing the user that a name change will update the name on all of their certificates.',
   },
   'account.settings.name.change.warning.two': {
-    id: 'account.settings.name.change.warning.two',
-    defaultMessage: 'This action cannot be undone without verifying your identity.',
-    description: 'Warning informing the user that a name change cannot be undone without ID verification.',
+    // WeBuddhist Academy: temporary id so the old translations that mention ID verification are not used.
+    // Restore the upstream id 'account.settings.name.change.warning.two' once the translations are updated.
+    id: 'account.settings.name.change.warning.two.no.id.verification',
+    defaultMessage: 'Please make sure your name is spelled correctly before continuing.',
+    description: 'Asks the user to check the spelling of their new name before saving it.',
   },
   'account.settings.name.change.id.name.label': {
     id: 'account.settings.name.change.id.name.label',
