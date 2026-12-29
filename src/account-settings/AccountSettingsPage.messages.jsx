@@ -102,8 +102,10 @@ const messages = defineMessages({
     description: 'Placeholder for empty account settings name field.',
   },
   'account.settings.field.full.name.help.text': {
-    id: 'account.settings.field.full.name.help.text',
-    defaultMessage: 'Used for ID verification and printed on your certificates.',
+    // WeBuddhist Academy: temporary id so the old translations that mention ID verification are not used.
+    // Restore the upstream id 'account.settings.field.full.name.help.text' once the translations are updated.
+    id: 'account.settings.field.full.name.help.text.no.id.verification',
+    defaultMessage: 'This name is printed on your certificates.',
     description: 'Help text for the account settings name field.',
   },
   'account.settings.field.full.name.help.text.default': {

@@ -10,6 +10,7 @@ export const CLOSE_FORM = 'CLOSE_FORM';
 export const UPDATE_DRAFT = 'UPDATE_DRAFT';
 export const RESET_DRAFTS = 'RESET_DRAFTS';
 export const BEGIN_NAME_CHANGE = 'BEGIN_NAME_CHANGE';
+export const END_NAME_CHANGE = 'END_NAME_CHANGE';
 
 // FETCH SETTINGS ACTIONS
 
@@ -76,6 +77,11 @@ export const resetDrafts = () => ({
 export const beginNameChange = (formId) => ({
   type: BEGIN_NAME_CHANGE,
   payload: { formId },
+});
+
+// Hides the name change modal without closing the form being edited.
+export const endNameChange = () => ({
+  type: END_NAME_CHANGE,
 });
 // SAVE SETTINGS ACTIONS
 

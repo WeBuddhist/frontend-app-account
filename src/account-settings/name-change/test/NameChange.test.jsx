@@ -159,6 +159,45 @@ describe('NameChange', () => {
     expect(mockDispatch).not.toHaveBeenCalled();
   });
 
+  describe('Full Name with onConfirm (warning only)', () => {
+    const renderWarningOnly = (onConfirm) => render(reduxWrapper(
+      <NameChange {...props} targetFormId="name" onConfirm={onConfirm} />,
+    ));
+
+    it('shows the confirmation title and the certificate warning', () => {
+      renderWarningOnly(jest.fn());
+
+      expect(screen.getAllByText('Confirm your name change').length).toBeGreaterThan(0);
+      expect(screen.getByText(/updates the name that appears on all certificates/)).toBeInTheDocument();
+      expect(screen.getByText('Please make sure your name is spelled correctly before continuing.')).toBeInTheDocument();
+    });
+
+    it('hides the modal and saves the name on continue, without asking for the ID name', () => {
+      const onConfirm = jest.fn();
+      renderWarningOnly(onConfirm);
+
+      fireEvent.click(screen.getByText('Continue'));
+
+      expect(mockDispatch).toHaveBeenCalledWith({ type: 'END_NAME_CHANGE' });
+      expect(onConfirm).toHaveBeenCalledTimes(1);
+      expect(screen.queryByPlaceholderText('Enter the name on your photo ID')).toBeNull();
+      expect(mockDispatch).not.toHaveBeenCalledWith(
+        expect.objectContaining({ type: 'ACCOUNT_SETTINGS__REQUEST_NAME_CHANGE' }),
+      );
+    });
+
+    it('hides the modal on cancel and keeps the form open with the typed name', () => {
+      const onConfirm = jest.fn();
+      renderWarningOnly(onConfirm);
+
+      fireEvent.click(screen.getByText('Cancel'));
+
+      expect(mockDispatch).toHaveBeenCalledWith({ type: 'END_NAME_CHANGE' });
+      expect(mockDispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'CLOSE_FORM' }));
+      expect(onConfirm).not.toHaveBeenCalled();
+    });
+  });
+
   it('routes to IDV when name change request is successful', async () => {
     props.saveState = 'complete';
 

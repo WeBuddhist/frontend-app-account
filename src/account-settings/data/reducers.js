@@ -9,6 +9,7 @@ import {
   RESET_DRAFTS,
   SAVE_MULTIPLE_SETTINGS,
   BEGIN_NAME_CHANGE,
+  END_NAME_CHANGE,
 } from './actions';
 
 import { reducer as deleteAccountReducer, DELETE_ACCOUNT } from '../delete-account';
@@ -124,6 +125,12 @@ const reducer = (state = defaultState, action = {}) => {
         nameChangeModal: {
           formId: action.payload.formId,
         },
+      };
+
+    case END_NAME_CHANGE:
+      return {
+        ...state,
+        nameChangeModal: false,
       };
 
     case SAVE_SETTINGS.BEGIN:

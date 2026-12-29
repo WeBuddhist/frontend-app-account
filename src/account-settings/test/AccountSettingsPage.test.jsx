@@ -10,6 +10,7 @@ import configureStore from 'redux-mock-store';
 import { IntlProvider, injectIntl } from '@edx/frontend-platform/i18n';
 
 import AccountSettingsPage from '../AccountSettingsPage';
+import { BEGIN_NAME_CHANGE, SAVE_SETTINGS } from '../data/actions';
 import mockData from './mockData';
 
 const mockDispatch = jest.fn();
@@ -229,5 +230,56 @@ describe('AccountSettingsPage', () => {
     render(reduxWrapper(<AccountSettingsPage {...props} />));
 
     expect(screen.queryByText('We\'re sorry to see you go!')).not.toBeInTheDocument();
+  });
+
+  describe('Full Name change', () => {
+    const renderWithState = (accountSettings) => {
+      store = mockStore({
+        ...mockData,
+        accountSettings: { ...mockData.accountSettings, ...accountSettings },
+      });
+      render(reduxWrapper(<AccountSettingsPage {...props} />));
+    };
+    const actionTypes = () => store.getActions().map(action => action.type);
+
+    it('shows the name change warning instead of saving when the name changed', () => {
+      renderWithState({ openFormId: 'name', drafts: { name: 'New Name' } });
+
+      fireEvent.click(screen.getByText('Save'));
+
+      expect(store.getActions()).toContainEqual({ type: BEGIN_NAME_CHANGE, payload: { formId: 'name' } });
+      expect(actionTypes()).not.toContain(SAVE_SETTINGS.BASE);
+    });
+
+    it('saves directly when the name did not change', () => {
+      renderWithState({ openFormId: 'name', drafts: {} });
+
+      fireEvent.click(screen.getByText('Save'));
+
+      expect(actionTypes()).not.toContain(BEGIN_NAME_CHANGE);
+      expect(store.getActions()).toContainEqual(expect.objectContaining({
+        type: SAVE_SETTINGS.BASE,
+        payload: expect.objectContaining({ formId: 'name', commitValues: 'test_name' }),
+      }));
+    });
+
+    it('saves the new name when the warning is confirmed', () => {
+      // eslint-disable-next-line global-require
+      require('@edx/frontend-platform/auth').getAuthenticatedUser.mockReturnValue({ userId: 3, username: 'test_username' });
+      renderWithState({
+        openFormId: 'name',
+        drafts: { name: 'New Name' },
+        nameChangeModal: { formId: 'name' },
+      });
+
+      fireEvent.click(screen.getByText('Continue'));
+
+      expect(mockDispatch).toHaveBeenCalledWith({ type: 'END_NAME_CHANGE' });
+      expect(store.getActions()).toContainEqual(expect.objectContaining({
+        type: SAVE_SETTINGS.BASE,
+        payload: expect.objectContaining({ formId: 'name', commitValues: 'New Name' }),
+      }));
+      expect(screen.queryByPlaceholderText('Enter the name on your photo ID')).toBeNull();
+    });
   });
 });

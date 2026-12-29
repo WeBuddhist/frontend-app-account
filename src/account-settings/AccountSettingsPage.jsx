@@ -197,6 +197,15 @@ class AccountSettingsPage extends React.Component {
   };
 
   handleSubmitProfileName = (formId, values) => {
+    // Show the name change warning first. NameChange calls saveProfileName on Continue.
+    if (formId === 'name' && values !== this.props.committedValues?.name) {
+      this.props.beginNameChange(formId);
+      return;
+    }
+    this.saveProfileName(formId, values);
+  };
+
+  saveProfileName = (formId, values) => {
     if (Object.keys(this.props.drafts).includes('useVerifiedNameForCerts')) {
       this.props.saveMultipleSettings([
         {
@@ -463,7 +472,15 @@ class AccountSettingsPage extends React.Component {
 
   renderNameChangeModal() {
     if (this.props.nameChangeModal && this.props.nameChangeModal.formId) {
-      return <NameChange targetFormId={this.props.nameChangeModal.formId} />;
+      const { formId } = this.props.nameChangeModal;
+      return (
+        <NameChange
+          targetFormId={formId}
+          onConfirm={formId === 'name'
+            ? () => this.saveProfileName('name', this.props.formValues.name)
+            : null}
+        />
+      );
     }
     return null;
   }
